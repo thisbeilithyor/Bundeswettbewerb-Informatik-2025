@@ -1,61 +1,73 @@
-import math
+from Tree import Node
 
-tree = "(((()()()()))(()()()))"
+braces = "(()())"
+
+root = Node()
+braces = braces[1:(len(braces)-1)] #remove root node
+
+def load_braces_into_tree(braces):
+    nodes_history = []
+    nodes_history.append(root)
+
+    for brace in braces:
+        if brace == "(":
+            newNode = Node()
+            nodes_history[-1].addChildren(newNode)
+            nodes_history.append(newNode)
+        if brace == ")":
+            nodes_history.pop()
+
+load_braces_into_tree(braces)
 
 INITIAL_WIDTH = 100
 
 connectors = []
 
-def remove_trash(myString: str):
-    while myString.find("()") >= 0:
-        index = myString.find("()")
-        first = myString[:index]
-        second = myString[(index+2):]
-        myString = first + second
+currentNode = root
+node_history = []
+node_history.append(currentNode)
 
-    return myString
-
-while tree.find("()") > 0:
-    index_blatt = tree.find("()")
-
-    #siblings
-    siblings_counter = 0
-    while tree[index_blatt+2] == "(" and tree[index_blatt+3] == ")":
-        siblings_counter = siblings_counter + 1
-        fist = tree[:(index_blatt+2)]
-        seond = tree[(index_blatt+4):]
-        tree = fist+seond
-
-    #depth
-    ancestors = tree[:index_blatt]
-
-    ancestors = remove_trash(ancestors)
-
-    depth = ancestors.count("(")
-
-    #caluculate width
-    total_siblings = siblings_counter + 1 #der eigentliche auch dazu
-    direct_ancestor_width = INITIAL_WIDTH / 2**(depth-1)
-    siblings_width = direct_ancestor_width / total_siblings
-
-    for i in range(0, total_siblings):
-        connectors.append(siblings_width)
-    
-    #remove direct ancestors
-    while tree[index_blatt+2] == ")":
-        i1 = index_blatt-1
-        i2 = index_blatt+2
-        t1 = tree[:i1]
-        t2 = tree[(i2+1):]
-        tree = t1+"()"+t2
-        index_blatt = tree.find("()")
-        if tree == "()":
+def getSiblingsHistory(node):
+    siblings_history = []
+    currentNode = node
+    while True:
+        siblings_history.append(currentNode.getNumberOfChildren())
+        if currentNode.parent == None:
             break
+        else:
+            currentNode = currentNode.parent
+    
+    return siblings_history
 
-    #remove item
-    first = tree[:index_blatt]
-    second = tree[(index_blatt+2):]
 
-    tree = first + second
+siblings_history = []
+def calculate_siblings(currentNode):
+    siblings_history = getSiblingsHistory(currentNode)
+    
+    for child in currentNode.children:
+        if len(child.children) != 0:
+            calculate_siblings(child)
+        else:
+            sum = 1
+            for item in siblings_history:
+                sum *= item
+            connectors.append(INITIAL_WIDTH/sum)
+
+
+calculate_siblings(currentNode)
 
 print(connectors)
+
+reverse_connectors = connectors[::-1]
+
+print(reverse_connectors)
+
+print(reverse_connectors == connectors)
+
+def drehfreudig_test(connectors, reverse_connectors):
+    if connectors == reverse_connectors:
+        print("Der Baum ist drehfreudig :)")
+    else:
+        print("Der Baum ist nicht drehfreudig!")
+
+drehfreudig_test(connectors, reverse_connectors)
