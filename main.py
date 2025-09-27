@@ -1,9 +1,5 @@
 from Tree import Node
 
-braces = "(()())"
-
-root = Node()
-braces = braces[1:(len(braces)-1)] #remove root node
 
 def load_braces_into_tree(braces):
     nodes_history = []
@@ -17,15 +13,6 @@ def load_braces_into_tree(braces):
         if brace == ")":
             nodes_history.pop()
 
-load_braces_into_tree(braces)
-
-INITIAL_WIDTH = 100
-
-connectors = []
-
-currentNode = root
-node_history = []
-node_history.append(currentNode)
 
 def getSiblingsHistory(node):
     siblings_history = []
@@ -39,8 +26,6 @@ def getSiblingsHistory(node):
     
     return siblings_history
 
-
-siblings_history = []
 def calculate_siblings(currentNode):
     siblings_history = getSiblingsHistory(currentNode)
     
@@ -53,21 +38,37 @@ def calculate_siblings(currentNode):
                 sum *= item
             connectors.append(INITIAL_WIDTH/sum)
 
-
-calculate_siblings(currentNode)
-
-print(connectors)
-
-reverse_connectors = connectors[::-1]
-
-print(reverse_connectors)
-
-print(reverse_connectors == connectors)
-
-def drehfreudig_test(connectors, reverse_connectors):
+def drehfreudig_test(connectors, reverse_connectors, filename):
     if connectors == reverse_connectors:
-        print("Der Baum ist drehfreudig :)")
+        print("✅✅✅ --- " + str(filename)+" --- Der Baum ist drehfreudig :)")
     else:
-        print("Der Baum ist nicht drehfreudig!")
+        print("❌❌❌ --- "+str(filename)+" --- Der Baum ist nicht drehfreudig!")
 
-drehfreudig_test(connectors, reverse_connectors)
+for filenumber in range(1, 16):
+    if filenumber < 10:
+        filenumber = "0" + str(filenumber)
+    filename = "./A1_Drehfreudig/drehfreudig"+str(filenumber)+".txt"
+    with open(filename, "r") as file:
+        braces = file.read()
+
+
+    root = Node()
+    braces = braces[1:(len(braces)-1)] #remove root node
+
+    load_braces_into_tree(braces)
+
+    INITIAL_WIDTH = 100
+
+    connectors = []
+
+    currentNode = root
+    node_history = []
+    node_history.append(currentNode)
+
+    siblings_history = []
+
+    calculate_siblings(currentNode)
+
+    reverse_connectors = connectors[::-1]
+
+    drehfreudig_test(connectors, reverse_connectors, filename)
