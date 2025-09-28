@@ -155,8 +155,8 @@ for path in path_list:
 
             # checken ob es im bound ist; dumm hier
             # x1 <= x <= x2, ist valid; alles außerhalb nicht valid
-            # if not (Weg1[0] <= x and x <= Weg2[0]):
-            #     continue
+            if not (Weg1[0] <= x and x <= Weg2[0]):
+                continue
 
             # y von P berechnen
             # x in erste Gleichung einsetzen
