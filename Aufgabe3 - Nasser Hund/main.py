@@ -1,7 +1,7 @@
 import numpy as np
 import math
 
-with open("../Aufgabe3 - Nasser Hund/A3_NasserHund/hund01.txt", "r") as file:
+with open("../Aufgabe3 - Nasser Hund/A3_NasserHund/hund06.txt", "r") as file:
     lines = file.readlines()
 
 path_list = []
@@ -75,22 +75,7 @@ lake_list = transform_p_to_coordinates(lake_list)
 print("paths", path_list)
 print("lakes", lake_list)
 
-def P(s, W1, W2):
-    '''
-        parametresierte Form
-    '''
-    return W1 + s * (W2-W1)
-
-def Q(t, L1, L2):
-    '''
-        parametresierte Form
-    '''
-    return L1 + t * (L2 - L1)
-
-def abstand(s, w1, w2, t, l1, l2):
-    d = np.linalg.norm(P(s, w1, w2) - Q(t, l1, l2), ord=2) # ord=2 bedeutet: Euklidische Distanz
-    print(d)
-    return d
+DISTANCES = []
 
 def calculate_distance(point1, point2):
     vector = point1 - point2
@@ -124,31 +109,7 @@ for path in path_list:
             v_w = Weg2 - Weg1
             v_l = Lake2 - Lake1
 
-            
-
-
-            # # steigung von Lake1-Lake2 berechnen
-            # # m_lake = Y-Lake / X-Lake
-            # if v_l[0] != 0:
-            #     m_l = v_l[1] / v_l[0]
-            # else:
-            #     x_l = Lake1[0]
-
-            # # y = mx + t, t von v_l berechnen
-            # # t = y - mx
-            # # beliebigen Punkt, der Element von v_l ist einsetzen
-            # # hier: Lake1
-            # if v_l[0] != 0:
-            #     t_l = Lake1[1] - m_l*Lake1[0]
-
-            # if v_l[0] != 0:
-            #     print(m_l)
-            # print("x_l", x_l)
-
             for pointIndex, currentPoint in enumerate(points):
-                print(pointIndex)
-                print(currentPoint)
-
                 # check currentPoint
                 # erstmal überprüfen welche Gerade in betracht gezogen werden muss
                 # die Gerade, die in Betracht gezogen werden muss ist jene, bei der currentPoint kein Element ist
@@ -273,30 +234,15 @@ for path in path_list:
                         PointP = np.array([x_p, y_p])
                         d = calculate_distance(PointP, currentPoint)    
                 print("DISTANZ", d, "für Punkt", currentPoint[0], "|", currentPoint[1])
+                DISTANCES.append(d)
 
 
+print(DISTANCES)
 
+minimum = DISTANCES[0]
 
+for item in DISTANCES:
+    if item < minimum:
+        minimum = item
 
-
-
-
-
-
-                
-
-                
-
-                
-
-
-
-                
-
-
-
-
-            break
-        break    
-    
-    break
+print("Leinenlänge", minimum)
