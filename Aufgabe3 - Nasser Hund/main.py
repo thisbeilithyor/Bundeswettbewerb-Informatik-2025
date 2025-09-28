@@ -56,7 +56,7 @@ def transform_path_to_coordinates(orginalList):
         new_list.append(e)
     return new_list
 
-def transform_lake_to_coordinates(originalList):
+def transform_p_to_coordinates(originalList):
     new_lake_list = []
     for lake in originalList:
         new_list = []
@@ -70,7 +70,7 @@ def transform_lake_to_coordinates(originalList):
 
 
 path_list = transform_path_to_coordinates(path_list)
-lake_list = transform_lake_to_coordinates(lake_list)
+lake_list = transform_p_to_coordinates(lake_list)
 
 print("paths", path_list)
 print("lakes", lake_list)
@@ -92,9 +92,10 @@ def abstand(s, w1, w2, t, l1, l2):
     print(d)
     return d
 
-def calculate_s():
-    
-    pass
+def calculate_distance(point1, point2):
+    vector = point1 - point2
+    d = math.sqrt((vector[0]**2)+(vector[1]**2))
+    return d
 
 for path in path_list:
     Weg1 = np.array([path[0], path[1]])
@@ -113,63 +114,136 @@ for path in path_list:
             Lake1 = start
             Lake2 = end
 
+            points = []
+            points.append(Lake1)
+            points.append(Lake2)
+            points.append(Weg1)
+            points.append(Weg2)
+
+
             v_w = Weg2 - Weg1
             v_l = Lake2 - Lake1
 
-            # steigung von Weg1-Weg2 berechnen
-
-            # m_weg = Y-Weg / X-Weg
-            print(v_w)
-            m_w = v_w[1] / v_w[0]
-            print(m_w)
-
-            # Steigung von Lake1 zu IntersectionPoint P
-            # m_w * m_lake1 = -1, damit sie senkrecht aufeinander stehen
-            # m_lake1 = -1 / m_w
-            m_lake = -1 / m_w
-            print(m_lake)
-
-            # y = mx + t, t von v_w berechnen
-            # t = y - mx
-            # beliebigen Punkt, der Element von v_w ist einsetzen
-            # hier: Weg1
-            t_w = Weg1[1] - m_w*Weg1[0]
-            print("t_w", t_w)
-
-            # y = mx + t, t von v_lake berechnen
-            # t = y - mx
-            # beliebigen Punkt, der Element von v_l ist einsetzen
-            # hier: Lake1
-            t_l = Lake1[1] - m_lake*Lake1[0]
-            print("t_l", t_l)
-
-            # jetzt haben wir zwei lineare Funktionen
-            # y = m1*x + t1
-            # y = m2*x + t2
-            # y = y
-            # x = (t2 - t1) / (m1-m2)
-
-            x = (t_l - t_w) / (m_w - m_lake) # Px
-
-            print("x", x)
-
-            # checken ob es im bound ist; dumm hier
-            # x1 <= x <= x2, ist valid; alles außerhalb nicht valid
-            if not (Weg1[0] <= x and x <= Weg2[0]):
-                continue
-
-            # y von P berechnen
-            # x in erste Gleichung einsetzen
-            y = m_w * x + t_w# Py
-            print("y", y)
+            
 
 
-            # Abstand zu Lake1 berechnen
-            PointP = np.array([x, y])
-            v_Lake1P = PointP - Lake1
-            print(v_Lake1P)
-            d = math.sqrt((v_Lake1P[0]**2 + v_Lake1P[1]**2))
-            print(d)
+            # # steigung von Lake1-Lake2 berechnen
+            # # m_lake = Y-Lake / X-Lake
+            # if v_l[0] != 0:
+            #     m_l = v_l[1] / v_l[0]
+            # else:
+            #     x_l = Lake1[0]
+
+            # # y = mx + t, t von v_l berechnen
+            # # t = y - mx
+            # # beliebigen Punkt, der Element von v_l ist einsetzen
+            # # hier: Lake1
+            # if v_l[0] != 0:
+            #     t_l = Lake1[1] - m_l*Lake1[0]
+
+            # if v_l[0] != 0:
+            #     print(m_l)
+            # print("x_l", x_l)
+
+            for pointIndex, currentPoint in enumerate(points):
+                print(pointIndex)
+                print(currentPoint)
+
+                # check currentPoint
+                # erstmal überprüfen welche Gerade in betracht gezogen werden muss
+                # die Gerade, die in Betracht gezogen werden muss ist jene, bei der currentPoint kein Element ist
+                if pointIndex <= 1:
+                    # currentPoint ist kein Element von v_w
+                    # currentPoint ist Element von v_l
+
+                    # hier testen ob ein nulldivider vorliegt
+                    # grafisch bedeutet ein nulldivider eine gerade, die nicht in der form y = mx + t dargestellt werden kann, sondern mit x = somevalue
+                    
+                    if v_w[0] == 0:
+                        x_p = Weg1[0] # das x von P kann nur die x-Koordinate eines Punktes auf der Gerade sein
+                        y_p = currentPoint[1] # das y von P, ist einfach die y-Koordinate des currentPoint's
+
+                        # checken ob y_p im bound ist;
+                        # y1 <= y <= y2; oder andersherum (weil Punkt 1 auch über Punkt 2 sein kann), ist valid; alles außerhalb nicht valid
+                        if not ((Weg1[1] <= y_p and y_p <= Weg2[1]) or (Weg1[1] >= y_p and y_p >= Weg2[1])):
+                            print("skipped")
+                            continue   
+
+                        # somit haben wir schon unseren Punkt P gefunden und können den Abstand berechnen
+                        pointP = np.array([x_p, y_p])
+                        d = calculate_distance(pointP, currentPoint)
+                    else:   
+                        # steigung von Weg1-Weg2 berechnen
+                        # m_weg = Y-Weg / X-Weg
+                        m_w = v_w[1] / v_w[0]
+
+                        # y = mx + t, t von v_w berechnen
+                        # t = y - mx
+                        # beliebigen Punkt, der Element von v_w ist einsetzen
+                        # hier: Weg1
+                        t_w = Weg1[1] - m_w*Weg1[0]
+
+                        # Steigung m_p von currentPoint zu IntersectionPoint P
+                        # m_w * m_p1 = -1, damit sie senkrecht aufeinander stehen
+                        # m_p1 = -1 / m_w
+                        m_p = -1 / m_w
+
+                        # y = mx + t, t von v_p berechnen
+                        # t = y - mx
+                        t_p = currentPoint[1] - m_p*currentPoint[0]
+
+
+                        # jetzt haben wir zwei lineare Funktionen
+                        # y = m1*x + t1
+                        # y = m2*x + t2
+                        # y = y
+                        # x = (t2 - t1) / (m1-m2)
+                        x_p = (t_p - t_w) / (m_w - m_p) # Px
+
+
+                        # checken ob es im bound ist; dumm hier
+                        # x1 <= x <= x2; oder andersherum ist valid; alles außerhalb nicht valid
+                        if not ((Weg1[0] <= x_p and x_p <= Weg2[0]) or (Weg1[0] >= x_p and x_p >= Weg2[0])):
+                            continue
+
+                        # y von P berechnen
+                        # x in erste Gleichung einsetzen
+                        y_p = m_w * x_p + t_w# Py
+
+                        # Abstand zu Lake1 berechnen
+                        PointP = np.array([x_p, y_p])
+                        d = calculate_distance(PointP, currentPoint)
+                        print(d)
+
+                    pass
+                else:
+                    # currentPoint ist kein Element von v_w
+                    # currentPoint ist Element von v_l
+                    pass
+
+
+
+
+
+
+
+
+
+
+
+
+                
+
+                
+
+                
+
+
+
+                
+
+
+
 
             break
         break    
