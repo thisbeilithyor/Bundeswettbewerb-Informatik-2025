@@ -27,12 +27,11 @@ def getSiblingsHistory(node):
     return siblings_history
 
 def calculate_siblings(currentNode):
-    siblings_history = getSiblingsHistory(currentNode)
-    
     for child in currentNode.children:
         if len(child.children) != 0:
             calculate_siblings(child)
         else:
+            siblings_history = getSiblingsHistory(currentNode)
             sum = 1
             for item in siblings_history:
                 sum *= item
@@ -61,13 +60,7 @@ for filenumber in range(1, 16):
 
     connectors = []
 
-    currentNode = root
-    node_history = []
-    node_history.append(currentNode)
-
-    siblings_history = []
-
-    calculate_siblings(currentNode)
+    calculate_siblings(root)
 
     reverse_connectors = connectors[::-1]
 
