@@ -1,16 +1,16 @@
 from Tree import Node
+import sys
 
-
-def load_braces_into_tree(braces):
+def load_brackets_into_tree(brackets):
     nodes_history = []
     nodes_history.append(root)
 
-    for brace in braces:
-        if brace == "(":
+    for bracket in brackets:
+        if bracket == "(":
             newNode = Node()
             nodes_history[-1].addChildren(newNode)
             nodes_history.append(newNode)
-        if brace == ")":
+        if bracket == ")":
             nodes_history.pop()
 
 
@@ -26,16 +26,16 @@ def getSiblingsHistory(node):
     
     return siblings_history
 
-def calculate_siblings(currentNode):
+def calculate_connectors_width(currentNode):
     for child in currentNode.children:
         if len(child.children) != 0:
-            calculate_siblings(child)
+            calculate_connectors_width(child)
         else:
             siblings_history = getSiblingsHistory(currentNode)
-            sum = 1
+            product = 1
             for item in siblings_history:
-                sum *= item
-            connectors.append(INITIAL_WIDTH/sum)
+                product *= item
+            connectors.append(INITIAL_WIDTH/product)
 
 def drehfreudig_test(connectors, reverse_connectors, filename):
     if connectors == reverse_connectors:
@@ -43,24 +43,23 @@ def drehfreudig_test(connectors, reverse_connectors, filename):
     else:
         print("❌❌❌ --- "+str(filename)+" --- Der Baum ist nicht drehfreudig!")
 
-for filenumber in range(1, 16):
-    if filenumber < 10:
-        filenumber = "0" + str(filenumber)
-    filename = "./A1_Drehfreudig/drehfreudig"+str(filenumber)+".txt"
+if __name__ == "__main__":
+    filename = sys.argv[1]
+    
     with open(filename, "r") as file:
-        braces = file.read()
+        brackets= file.read()
 
 
     root = Node()
-    braces = braces[1:(len(braces)-1)] #remove root node
+    brackets = brackets[1:(len(brackets)-1)] #remove root node
 
-    load_braces_into_tree(braces)
+    load_brackets_into_tree(brackets)
 
     INITIAL_WIDTH = 100
 
     connectors = []
 
-    calculate_siblings(root)
+    calculate_connectors_width(root)
 
     reverse_connectors = connectors[::-1]
 

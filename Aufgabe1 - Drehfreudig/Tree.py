@@ -7,8 +7,5 @@ class Node:
         child.parent = self
         self.children.append(child)
 
-    def removeChildren(self, child):
-        self.children.remove(child)
-
     def getNumberOfChildren(self):
         return len(self.children)
