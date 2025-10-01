@@ -1,6 +1,5 @@
 import numpy as np
 import math
-import warnings
 
 with open("../Aufgabe3 - Nasser Hund/A3_NasserHund/hund05.txt", "r") as file:
     lines = file.readlines()
