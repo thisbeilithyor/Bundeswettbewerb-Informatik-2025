@@ -134,7 +134,7 @@ for path in path_list:
                         # wenn die Steigung des Weges = 0 ist, bedeutet das für den kürzesten Pfad zum Punkt L eine nicht definierbare Steigung! Edge-Case!
                         if m_w == 0:
                             # check ob sich der Punkt W im Bound befindet:
-                            if not ((Weg1[0] <= x_p and x_p <= Weg2[0]) or (Weg1[0] >= x_p and x_p >= Weg2[0])):
+                            if not ((Weg1[0] <= currentPoint[0] and currentPoint[0] <= Weg2[0]) or (Weg1[0] >= currentPoint[0] and currentPoint[0] >= Weg2[0])):
                                 continue
 
                             # Distanz ist in diesem Edge-Case einfach y-oben - y-unten:
@@ -204,7 +204,7 @@ for path in path_list:
                         # wenn die Steigung des Lake = 0 ist, bedeutet das für den kürzesten Pfad zum Punkt W eine nicht definierbare Steigung! Edge-Case!
                         if m_l == 0:
                             # check ob sich der Punkt W im Bound befindet:
-                            if not ((Lake1[0] <= x_p and x_p <= Lake2[0]) or (Lake1[0] >= x_p and x_p >= Lake2[0])):
+                            if not ((Lake1[0] <= currentPoint[0] and currentPoint[0] <= Lake2[0]) or (Lake1[0] >= currentPoint[0] and currentPoint[0] >= Lake2[0])):
                                 continue
 
                             # Distanz ist in diesem Edge-Case einfach y-oben - y-unten:
