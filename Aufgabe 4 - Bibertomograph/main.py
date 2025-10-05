@@ -20,6 +20,7 @@ def load_txtfile_into_program():
     new_tomograph = []
     for line in tomograph:
         line = line.split(' ')
+        line = [int(x) for x in line]
         new_tomograph.append(line)
     tomograph = new_tomograph
 
@@ -52,6 +53,7 @@ FIELD = np.zeros((FIELDSIZE, FIELDSIZE), dtype=np.uint8)
 links_nach_rechts = tomograph[0]
 oben_nach_unten = tomograph[1]
 diagonal_linksoben_rechtsunten = tomograph[2]
+diagonal_linksunten_rechtsoben = tomograph[3]
 
 for counter, item in enumerate(links_nach_rechts):
     item = int(item)
@@ -63,14 +65,63 @@ for counter, item in enumerate(oben_nach_unten):
     if item == 0:
         FIELD[counter, :] = 2
 
-for counter, item in enumerate(diagonal_linksoben_rechtsunten):
+#schräg links nach rechts
+for counter, item in enumerate(diagonal_linksoben_rechtsunten[:FIELDSIZE]):
     item = int(item)
     if item == 0:
-        if counter <= 7: # Nicht immer 8 groß!
-            for c in range(0, counter+1):
-                FIELD[c, counter-c] = 2
-        else:
-            for c in range(0, counter):
-                pass
+        for c in range(0, counter+1):
+            FIELD[c, counter-c] = 2
+
+#schräg oben nach unten
+for counter, item in enumerate(diagonal_linksoben_rechtsunten[FIELDSIZE:]):
+    item = int(item)
+    row = counter + 1
+    repeat = FIELDSIZE - row
+    if item == 0:
+        for r in range(0, repeat):
+            FIELD[row + r, FIELDSIZE-1-r] = 2
+
+#schräg links nach rechts (unten)
+for counter, item in enumerate(diagonal_linksunten_rechtsoben[:FIELDSIZE]):
+    item = int(item)
+    if item == 0:
+        for c in range(0, counter+1):
+            FIELD[FIELDSIZE-1-c, counter-c] = 2
+
+#schräg unten nach oben
+for counter, item in enumerate(diagonal_linksunten_rechtsoben[FIELDSIZE:]):
+    item = int(item)
+    row = FIELDSIZE - counter - 2
+    repeat = row + 1
+    if item == 0:
+        for r in range(0, repeat):
+            FIELD[row - r, FIELDSIZE-1-r] = 2
+
+def refresh_tomographlists(coordinates = []):
+    for coordinate in coordinates:
+        #refresh links_nach_rechts
+        for counter, item in enumerate(links_nach_rechts):
+            if counter == coordinate[1]:
+                print(coordinate)
+                print(coordinate[1])
+                links_nach_rechts[coordinate[1]] -= 1
+        
+    print(links_nach_rechts)
+
+
+#alle grünen offensichtlichen einmalen
+for counter, item in enumerate(oben_nach_unten):
+    zeros = np.count_nonzero(FIELD[counter][:] == 0)
+    if zeros == int(item):
+        zero_indices = np.where(FIELD[counter] == 0)[0]
+        print(zero_indices)
+        FIELD[counter][FIELD[counter][:] == 0] = 1
+
+        coordinates = [[int(counter), int(col)] for col in zero_indices]
+        print(coordinates)
+        print(links_nach_rechts)
+        refresh_tomographlists(coordinates)
+        #alle Felderangaben aktualisieren
+
 
 plot_field(FIELD=FIELD, FIELDSIZE=FIELDSIZE)
