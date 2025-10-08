@@ -4,7 +4,7 @@ from Dance import Dance
 
 INITIAL_STATE = "ABCDEFGHIJKLMNOP"
 
-with open('./A2_ChoreoGraph/choreo05.txt', 'r') as file:
+with open('./A2_ChoreoGraph/choreo06.txt', 'r') as file:
     content = file.readlines()
 
 a = []
@@ -61,9 +61,6 @@ for counter, combination in enumerate(valid_combinations):
         if currentState == INITIAL_STATE:
             legit_action_cascades.append(action_cascade)
 
-for solution in legit_action_cascades:
-    print(solution)
-
 if len(legit_action_cascades) == 0:
     print("Es gibt keine mögliche Choreographie")
 elif len(legit_action_cascades) == 1:
@@ -87,7 +84,6 @@ else:
     current_highest_number_of_figures = 0
     SOLUTION_2_möglichst_viele_Figuren = legit_action_cascades[0]
     for solution in legit_action_cascades:
-        print("here",solution)
         length = len(solution)
         if length > current_highest_number_of_figures:
             current_highest_number_of_figures = length
@@ -102,7 +98,30 @@ else:
             current_lowest_number_of_figures = length
             SOLUTION_3_mögliche_wenige_Fiuguren = solution
 
+    # strecke insgesamt möglichst groß:
+    highest_movement_sum = 0
+    SOLUTION_4 = legit_action_cascades[0]
+    for solution in legit_action_cascades:
+        dance_movement_sum = 0
+        for dance_index in solution:
+            dance_movement_sum += DANCES[int(dance_index)].movement_distance
+        if dance_movement_sum > highest_movement_sum:
+            highest_movement_sum = dance_movement_sum
+            SOLUTION_4 = solution
     
-    print("1:",SOLUTION_1_möglichst_viele_unterschiedliche_Figuren)
-    print("2:",SOLUTION_2_möglichst_viele_Figuren)
-    print("3:", SOLUTION_3_mögliche_wenige_Fiuguren)
+    lowest_movement_sum = highest_movement_sum
+    SOLUTION_5 = SOLUTION_4
+    for solution in legit_action_cascades:
+        dance_movement_sum = 0
+        for dance_index in solution:
+            dance_movement_sum += DANCES[int(dance_index)].movement_distance
+        if dance_movement_sum < lowest_movement_sum:
+            lowest_movement_sum = dance_movement_sum
+            SOLUTION_5 = solution
+
+    
+    print("(1) Möglichst viele unterschiedliche Figuren werden eingebaut:",SOLUTION_1_möglichst_viele_unterschiedliche_Figuren)
+    print("(2) Möglichst viele Figuren werden eingebaut:",SOLUTION_2_möglichst_viele_Figuren)
+    print("(3) Möglichst wenige Figuren werden eingebaut:", SOLUTION_3_mögliche_wenige_Fiuguren)
+    print("(4) Die von allen Tanzenden insgesamt zurückgelegte Strecke soll möglichst groß sein:", SOLUTION_4)
+    print("(5) Die von allen Tanzenden insgesamt zurückgelegte Strecke soll möglichst klein sein:", SOLUTION_5)
