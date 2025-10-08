@@ -61,6 +61,13 @@ for counter, combination in enumerate(valid_combinations):
         if currentState == INITIAL_STATE:
             legit_action_cascades.append(action_cascade)
 
+def indices_to_dancenames(indices):
+    dancenames = ""
+    for index in indices:
+        dancenames += str(DANCES[int(index)].name) + " -> "
+    dancenames = dancenames[:-3]
+    return dancenames
+
 if len(legit_action_cascades) == 0:
     print("Es gibt keine mögliche Choreographie")
 elif len(legit_action_cascades) == 1:
@@ -120,8 +127,10 @@ else:
             SOLUTION_5 = solution
 
     
-    print("(1) Möglichst viele unterschiedliche Figuren werden eingebaut:",SOLUTION_1_möglichst_viele_unterschiedliche_Figuren)
-    print("(2) Möglichst viele Figuren werden eingebaut:",SOLUTION_2_möglichst_viele_Figuren)
-    print("(3) Möglichst wenige Figuren werden eingebaut:", SOLUTION_3_mögliche_wenige_Fiuguren)
-    print("(4) Die von allen Tanzenden insgesamt zurückgelegte Strecke soll möglichst groß sein:", SOLUTION_4)
-    print("(5) Die von allen Tanzenden insgesamt zurückgelegte Strecke soll möglichst klein sein:", SOLUTION_5)
+    print("(1) Möglichst viele unterschiedliche Figuren werden eingebaut:", indices_to_dancenames(SOLUTION_1_möglichst_viele_unterschiedliche_Figuren))
+    print("(2) Möglichst viele Figuren werden eingebaut:", indices_to_dancenames(SOLUTION_2_möglichst_viele_Figuren))
+    print("(3) Möglichst wenige Figuren werden eingebaut:", indices_to_dancenames(SOLUTION_3_mögliche_wenige_Fiuguren))
+    print("(4) Die von allen Tanzenden insgesamt zurückgelegte Strecke soll möglichst groß sein:", indices_to_dancenames(SOLUTION_4))
+    print("(5) Die von allen Tanzenden insgesamt zurückgelegte Strecke soll möglichst klein sein:", indices_to_dancenames(SOLUTION_5))
+
+    # Was wenn alle Ergebnisse die gleichen Eigenschaften besitzen ? -> E-Mail; zählt das als eine Lösung ?
