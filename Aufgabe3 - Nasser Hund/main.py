@@ -76,12 +76,12 @@ def calculate_all_distances(path_list, lake_list):
                 for i, currentPoint in enumerate(points):
                     if i <= 1:
                         v = v_w
-                        A1, A2 = Weg1, Weg2
+                        A1, A2 = Weg1, Weg2 #Benennung noch anpassen
                     else:
                         v = v_l
                         A1, A2 = Lake1, Lake2
 
-                    if v[0] == 0:  # Vertikale Linie
+                    if v[0] == 0:  #Vertikale Linie
                         x_p = A1[0]
                         y_p = currentPoint[1]
 
@@ -94,7 +94,7 @@ def calculate_all_distances(path_list, lake_list):
                     else:
                         m = v[1] / v[0]
 
-                        if m == 0:  # Horizontale Linie
+                        if m == 0:  #Horizontale Linie
                             if not (min(A1[0], A2[0]) <= currentPoint[0] <= max(A1[0], A2[0])):
                                 continue
 
