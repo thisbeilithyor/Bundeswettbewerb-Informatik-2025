@@ -98,6 +98,12 @@ def calculate_all_distances(path_list, lake_list):
                 v_w = Weg2 - Weg1
                 v_l = Lake2 - Lake1
 
+                #immer Punkt zu Punkt berechnen, später checken, ob es eine kürzere Entfernung gibt
+                DISTANCES.append(calculate_distance(Weg1, Lake1))
+                DISTANCES.append(calculate_distance(Weg2, Lake1))
+                DISTANCES.append(calculate_distance(Weg1, Lake2))
+                DISTANCES.append(calculate_distance(Weg2, Lake2))
+
                 for pointIndex, currentPoint in enumerate(points):
                     if pointIndex <= 1:
                         if v_w[0] == 0:
@@ -180,7 +186,7 @@ def calculate_all_distances(path_list, lake_list):
                     DISTANCES.append(d)
     return DISTANCES
 
-with open("../Aufgabe3 - Nasser Hund/A3_NasserHund/hund02.txt", "r") as file:
+with open("../Aufgabe3 - Nasser Hund/A3_NasserHund/hund03.txt", "r") as file:
     lines = file.readlines()
 
 path_list, lake_list = load_file_into_lists(lines=lines)
