@@ -40,6 +40,17 @@ def calculate_distance(point1, point2):
     d = math.sqrt((vector[0]**2)+(vector[1]**2))
     return d
 
+def get_Lake1_and_Lake2(lake, coordinates):
+    Lake1 = np.array([coordinates[0], coordinates[1]])
+    start_index = lake.index(coordinates)
+    if start_index == len(lake)-1:
+        end_index = 0
+    else:
+        end_index = start_index+1
+    Lake2 = np.array([lake[end_index][0], lake[end_index][1]])   
+
+    return Lake1, Lake2
+
 def calculate_all_distances(path_list, lake_list):
     DISTANCES = []
     for path in path_list:
@@ -48,16 +59,7 @@ def calculate_all_distances(path_list, lake_list):
 
         for lake in lake_list:
             for coordinates in lake:
-                start = np.array([coordinates[0], coordinates[1]])
-                start_index = lake.index(coordinates)
-                if start_index == len(lake)-1:
-                    end_index = 0
-                else:
-                    end_index = start_index+1
-                end = np.array([lake[end_index][0], lake[end_index][1]])
-                
-                Lake1 = start
-                Lake2 = end
+                Lake1, Lake2 = get_Lake1_and_Lake2(lake=lake, coordinates=coordinates)
 
                 points = []
                 points.append(Lake1)
