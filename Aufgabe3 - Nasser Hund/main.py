@@ -1,69 +1,39 @@
 import numpy as np
 import math
 
-
 def load_file_into_lists(lines):
     path_list = []
-    path_iterations = lines[0]
-
-    iterations_counter = 0
-
     lake_list = []
-    current_lake = []
-    number_of_lakes = 0
-    lake_length = 0
+    index = 0
 
-    current_reading = "path"
+    path_iterations = int(lines[index])
+    index += 1
 
-    counter = 0
+    for _ in range(path_iterations):
+        path_list.append(lines[index])
+        index += 1
 
-    for line in lines:
-        if current_reading == "path" and counter != 0:
-            path_list.append(line)
-            iterations_counter = iterations_counter + 1
+    number_of_lakes = int(lines[index])
+    index += 1
 
-            if iterations_counter >= int(path_iterations):
-                current_reading = "number_of_lakes"
-            
-        elif current_reading == "number_of_lakes":
-            number_of_lakes = line
-            current_reading = "lake_length"
+    for _ in range(number_of_lakes):
+        lake_length = int(lines[index])
+        index += 1
 
-        elif current_reading == "lake_length":
-            lake_length = line
-            current_reading = "lake"
-            iterations_counter = 0
-        
-        elif current_reading == "lake":
-            current_lake.append(line)
-            iterations_counter = iterations_counter + 1
-            if iterations_counter >= int(lake_length):
-                current_reading="lake_length"
-                lake_list.append(current_lake)
-                current_lake = []
+        lake = []
+        for _ in range(lake_length):
+            lake.append(lines[index])
+            index += 1
 
-        counter = counter + 1
+        lake_list.append(lake)
 
     return path_list, lake_list
 
-def transform_path_to_coordinates(orginalList):
-    new_list = []
-    for e in orginalList:
-        e = e.rstrip('\n')
-        e = [int(x) for x in e.split(' ')]
-        new_list.append(e)
-    return new_list
+def parse_coordinates(lines):
+    return [[int(x) for x in line.strip().split()] for line in lines]
 
-def transform_p_to_coordinates(originalList):
-    new_lake_list = []
-    for lake in originalList:
-        new_list = []
-        for e in lake:
-            e = e.rstrip('\n')
-            e = [int(x) for x in e.split(' ')]
-            new_list.append(e)
-        new_lake_list.append(new_list)
-    return new_lake_list
+def parse_nested_coordinates(nested_lines):
+    return [parse_coordinates(group) for group in nested_lines]
 
 def calculate_distance(point1, point2):
     vector = point1 - point2
@@ -167,7 +137,6 @@ def calculate_all_distances(path_list, lake_list):
                                     d = currentPoint[1] - Lake1[1]
 
                             else:
-                                #möglicher Fehler hier?
                                 t_l = Lake1[1] - m_l*Lake1[0]
 
                                 m_p = -1 / m_l
@@ -186,13 +155,13 @@ def calculate_all_distances(path_list, lake_list):
                     DISTANCES.append(d)
     return DISTANCES
 
-with open("../Aufgabe3 - Nasser Hund/A3_NasserHund/hund03.txt", "r") as file:
+with open("../Aufgabe3 - Nasser Hund/A3_NasserHund/hund02.txt", "r") as file:
     lines = file.readlines()
 
 path_list, lake_list = load_file_into_lists(lines=lines)
 
-path_list = transform_path_to_coordinates(path_list)
-lake_list = transform_p_to_coordinates(lake_list)
+path_list = parse_coordinates(path_list)
+lake_list = parse_nested_coordinates(lake_list)
 
 DISTANCES = calculate_all_distances(path_list=path_list, lake_list=lake_list)
 
