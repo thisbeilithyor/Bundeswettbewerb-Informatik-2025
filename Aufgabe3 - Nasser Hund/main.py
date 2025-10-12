@@ -161,7 +161,8 @@ def calculate_all_distances(path_list, lake_list):
                                     d = currentPoint[1] - Lake1[1]
 
                             else:
-                                t_l = Lake1[1] - m_w*Lake1[0]
+                                #möglicher Fehler hier?
+                                t_l = Lake1[1] - m_l*Lake1[0]
 
                                 m_p = -1 / m_l
 
@@ -179,7 +180,7 @@ def calculate_all_distances(path_list, lake_list):
                     DISTANCES.append(d)
     return DISTANCES
 
-with open("../Aufgabe3 - Nasser Hund/A3_NasserHund/hund06.txt", "r") as file:
+with open("../Aufgabe3 - Nasser Hund/A3_NasserHund/hund02.txt", "r") as file:
     lines = file.readlines()
 
 path_list, lake_list = load_file_into_lists(lines=lines)
