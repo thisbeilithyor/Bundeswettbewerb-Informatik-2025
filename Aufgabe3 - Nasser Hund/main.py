@@ -61,11 +61,7 @@ def calculate_all_distances(path_list, lake_list):
             for coordinates in lake:
                 Lake1, Lake2 = get_Lake1_and_Lake2(lake=lake, coordinates=coordinates)
 
-                points = []
-                points.append(Lake1)
-                points.append(Lake2)
-                points.append(Weg1)
-                points.append(Weg2)
+                points = [Lake1, Lake2, Weg1, Weg2]
 
                 v_w = Weg2 - Weg1
                 v_l = Lake2 - Lake1
