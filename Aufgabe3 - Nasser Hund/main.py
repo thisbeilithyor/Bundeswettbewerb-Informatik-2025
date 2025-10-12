@@ -1,5 +1,6 @@
 import numpy as np
 import math
+import sys
 
 def load_file_into_lists(lines):
     path_list = []
@@ -66,94 +67,58 @@ def calculate_all_distances(path_list, lake_list):
                 v_w = Weg2 - Weg1
                 v_l = Lake2 - Lake1
 
-                #immer Punkt zu Punkt berechnen, später checken, ob es eine kürzere Entfernung gibt
+                #Punkt zu Punkt berechnen, später checken, ob es eine kürzere Entfernung gibt
                 DISTANCES.append(calculate_distance(Weg1, Lake1))
                 DISTANCES.append(calculate_distance(Weg2, Lake1))
                 DISTANCES.append(calculate_distance(Weg1, Lake2))
                 DISTANCES.append(calculate_distance(Weg2, Lake2))
 
-                for pointIndex, currentPoint in enumerate(points):
-                    if pointIndex <= 1:
-                        if v_w[0] == 0:
-                            x_p = Weg1[0]
-                            y_p = currentPoint[1]
+                for i, currentPoint in enumerate(points):
+                    if i <= 1:
+                        v = v_w
+                        A1, A2 = Weg1, Weg2
+                    else:
+                        v = v_l
+                        A1, A2 = Lake1, Lake2
 
-                            if not ((Weg1[1] <= y_p and y_p <= Weg2[1]) or (Weg1[1] >= y_p and y_p >= Weg2[1])):
-                                continue   
+                    if v[0] == 0:  # Vertikale Linie
+                        x_p = A1[0]
+                        y_p = currentPoint[1]
 
-                            pointP = np.array([x_p, y_p])
-                            d = calculate_distance(pointP, currentPoint)
-                        else:   
-                            m_w = v_w[1] / v_w[0]
+                        if not (min(A1[1], A2[1]) <= y_p <= max(A1[1], A2[1])):
+                            continue
 
-                            if m_w == 0:
-                                if not ((Weg1[0] <= currentPoint[0] and currentPoint[0] <= Weg2[0]) or (Weg1[0] >= currentPoint[0] and currentPoint[0] >= Weg2[0])):
-                                    continue
-
-                                if Weg1[1] > currentPoint[1]:
-                                    d = Weg1[1] - currentPoint[1]
-                                else:
-                                    d = currentPoint[1] - Weg1[1]
-
-                            else:
-                                t_w = Weg1[1] - m_w*Weg1[0]
-
-                                m_p = -1 / m_w
-
-                                t_p = currentPoint[1] - m_p*currentPoint[0]
-
-                                x_p = (t_p - t_w) / (m_w - m_p)
-
-                                if not ((Weg1[0] <= x_p and x_p <= Weg2[0]) or (Weg1[0] >= x_p and x_p >= Weg2[0])):
-                                    continue
-
-                                y_p = m_w * x_p + t_w
-
-                                PointP = np.array([x_p, y_p])
-                                d = calculate_distance(PointP, currentPoint)
+                        P = np.array([x_p, y_p])
+                        d = calculate_distance(P, currentPoint)
 
                     else:
-                        if v_l[0] == 0:
-                            x_p = Lake1[0]
-                            y_p = currentPoint[1]
+                        m = v[1] / v[0]
 
-                            if not ((Lake1[1] <= y_p and y_p <= Lake2[1]) or (Lake1[1] >= y_p and y_p >= Lake2[1])):
-                                continue   
+                        if m == 0:  # Horizontale Linie
+                            if not (min(A1[0], A2[0]) <= currentPoint[0] <= max(A1[0], A2[0])):
+                                continue
 
-                            pointP = np.array([x_p, y_p])
-                            d = calculate_distance(pointP, currentPoint)
-                        else:   
-                            m_l = v_l[1] / v_l[0]
+                            d = abs(A1[1] - currentPoint[1])
 
-                            if m_l == 0:
-                                if not ((Lake1[0] <= currentPoint[0] and currentPoint[0] <= Lake2[0]) or (Lake1[0] >= currentPoint[0] and currentPoint[0] >= Lake2[0])):
-                                    continue
+                        else:
+                            t_line = A1[1] - m * A1[0]
+                            m_perp = -1 / m
+                            t_perp = currentPoint[1] - m_perp * currentPoint[0]
 
-                                if Lake1[1] > currentPoint[1]:
-                                    d = Lake1[1] - currentPoint[1]
-                                else:
-                                    d = currentPoint[1] - Lake1[1]
+                            x_p = (t_perp - t_line) / (m - m_perp)
 
-                            else:
-                                t_l = Lake1[1] - m_l*Lake1[0]
+                            if not (min(A1[0], A2[0]) <= x_p <= max(A1[0], A2[0])):
+                                continue
 
-                                m_p = -1 / m_l
+                            y_p = m * x_p + t_line
+                            P = np.array([x_p, y_p])
+                            d = calculate_distance(P, currentPoint)
 
-                                t_p = currentPoint[1] - m_p*currentPoint[0]
-
-                                x_p = (t_p - t_l) / (m_l - m_p)
-
-                                if not ((Lake1[0] <= x_p and x_p <= Lake2[0]) or (Lake1[0] >= x_p and x_p >= Lake2[0])):
-                                    continue
-
-                                y_p = m_l * x_p + t_l
-
-                                PointP = np.array([x_p, y_p])
-                                d = calculate_distance(PointP, currentPoint)    
                     DISTANCES.append(d)
     return DISTANCES
 
-with open("../Aufgabe3 - Nasser Hund/A3_NasserHund/hund02.txt", "r") as file:
+filename = sys.argv[1]
+with open(filename, "r") as file:
     lines = file.readlines()
 
 path_list, lake_list = load_file_into_lists(lines=lines)

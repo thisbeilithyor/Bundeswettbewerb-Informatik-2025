@@ -102,7 +102,7 @@ def calculate_all_distances(paths, lakes):
 
 
 # Load and parse the input file
-with open("../Aufgabe3 - Nasser Hund/A3_NasserHund/hund06.txt", "r") as file:
+with open("../Aufgabe3 - Nasser Hund/A3_NasserHund/hund05.txt", "r") as file:
     lines = file.readlines()
 
 raw_paths, raw_lakes = load_file_into_lists(lines)
