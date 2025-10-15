@@ -5,23 +5,22 @@
 #include <vector>
 #include <array>
 #include <cmath>
+#include "MyVector.h"
 
-void printSeen(std::vector<std::vector<std::array<int, 2>>> seen){
+void printSeen(std::vector<std::vector<Point>> &seen){
     for (int i=0; i<seen.size(); i++){
-        for (int j=0; j<seen[i].size(); j++){
-            for (int x : seen[i][j]){
-                std::cout << x << ' ';
-            }
+        for (Point p : seen[i]){
+            std::cout << p.getX() << ' ' << p.getY();
             std::cout << '\n';
         }
         std::cout << '\n';
     }
 }
 
-void printWege(std::vector<std::array<int, 4>> &wege){
+void printWege(std::vector<std::array<Point, 2>> &wege){
     for (int j=0; j<wege.size(); j++){
-        for (int x : wege[j]){
-            std::cout << x << ' ';
+        for (Point p : wege[j]){
+            std::cout << p.getX() << ',' << p.getY() << ' ';
         }
         std::cout << '\n';
     }
@@ -35,7 +34,7 @@ void sToArr(std::vector<int> &arr, std::string myString){
     }
 }
 
-void readTxtFile(std::vector<std::vector<std::array<int, 2>>> &seen,     std::vector<std::array<int, 4>> &wege) {
+void readTxtFile(std::vector<std::vector<Point>> &seen, std::vector<std::array<Point, 2>> &wege) {
     std::ifstream file("./A3_NasserHund/hund06.txt");
     std::string str;
 
@@ -48,7 +47,7 @@ void readTxtFile(std::vector<std::vector<std::array<int, 2>>> &seen,     std::ve
         std::getline(file, str);
         std::vector<int> coord;
         sToArr(coord, str);
-        wege.push_back({coord[0], coord[1], coord[2], coord[3]});
+        wege.push_back({Point(coord[0], coord[1]), Point(coord[2], coord[3])});
     }
 
     //Seen
@@ -59,89 +58,94 @@ void readTxtFile(std::vector<std::vector<std::array<int, 2>>> &seen,     std::ve
         std::getline(file, str);
         int anzahlSeeKoordinaten = stoi(str);
 
-        std::vector<std::array<int, 2>> currentSee;
+        std::vector<Point> currentSee;
         for (int j=0; j<anzahlSeeKoordinaten; j++){
             std::getline(file, str);
             std::vector<int> koordinate;
             sToArr(koordinate, str);
-            currentSee.push_back({koordinate[0], koordinate[1]});
+            currentSee.push_back(Point(koordinate[0], koordinate[1]));
         }
 
         seen.push_back(currentSee);
     }
 }
 
-void get_W1_W2(int W1[2], int W2[2], std::array<int, 4> wegpunkte){
-    int counter = 0;
-    for (int wegkoordinate : wegpunkte){
-        if (counter < 2) W1[counter] = wegkoordinate;
-        else W2[counter-2] = wegkoordinate;
-        counter++;
-    }
+
+double calculate_distance(Point PointA, Point PointB){
+    double delta_x = (PointA.getX() - PointB.getX());
+    double delta_y = (PointA.getY() - PointB.getY());
+    return sqrt((delta_x*delta_x) + (delta_y*delta_y));
 }
 
-void get_L1(int L1[2], std::array<int, 2> &currentSee){
-    int idx = 0;
-    for (int xy : currentSee){
-        L1[idx] = xy;
-        idx++;
-    }
-}
-
-void get_L2(int L2[2], std::array<int, 2> &currentSee){
-    int idx = 0;
-    for (int xy : currentSee){
-        L2[idx] = xy;
-        idx++;
-    }   
-}
-
-double calculate_distance(int PointA[2], int PointB[2]){
-    double d;
-    double delta_x = (PointA[0] - PointB[0]);
-    double delta_y = (PointA[1] - PointB[1]);
-    d = sqrt((delta_x*delta_x) + (delta_y*delta_y));
-    return d;
-}
-
-void calculate_all_distances(std::vector<std::vector<std::array<int, 2>>> &seen, std::vector<std::array<int, 4>> &wege) {
+void calculate_all_distances(std::vector<std::vector<Point>> &seen, std::vector<std::array<Point, 2>> &wege) {
     std::vector<double> distances;
     for (int i=0; i<wege.size(); i++){
-        // Point W1(0, 0);
-        // Point W2(0, 0);
-        int W1[2];
-        int W2[2];
-        get_W1_W2(W1, W2, wege[i]);
+        Point W1 = wege[i][0], W2 = wege[i][1], L1(0, 0), L2(0, 0);
 
-        int L1[2];
-        int L2[2];
-
-        for (int j=0; j<seen.size(); j++){
-            for (int ko=0; ko<seen[j].size(); ko++){
-                get_L1(L1, seen[j][ko]);
-                if(ko+1 < seen[j].size()){
-                    get_L2(L2, seen[j][ko+1]);
-                }
-                else {
-                    get_L2(L2, seen[j][0]);
-                }
+        for (int s=0; s<seen.size(); s++){
+            for (int cs=0; cs<seen[s].size(); cs++){
+                L1.setX(seen[s][cs].getX());
+                L1.setY(seen[s][cs].getY());
+                if (cs+1 < seen[s].size()) { L2.setX(seen[s][cs+1].getX()); L2.setY(seen[s][cs+1].getY()); }
+                else { L2.setX(seen[s][0].getX()); L2.setY(seen[s][0].getY()); }
 
                 distances.push_back(calculate_distance(W1, L1));
                 distances.push_back(calculate_distance(W1, L2));
                 distances.push_back(calculate_distance(W2, L1));
                 distances.push_back(calculate_distance(W2, L2));
+                
+                Point P(0, 0);
 
-                std::vector<std::array<int, 2>> points = {{W1[0], W1[1]}, {W2[0], W2[1]}, {L1[0], L1[1]}, {L2[0], L2[1]}};
+                std::vector<Point> points = {W1, W2, L1, L2};
 
-                int myVector[2] = {{W1[0] - W2[0]}, {W1[1] - W2[1]}};
-                std::cout << myVector[0];
-                std::cout << myVector[1];
+                for (int cp=0; cp<points.size(); cp++){
+                    Point currentPoint = points[cp];
 
-                break;
+                    MyVector v = (cp<=1) ? MyVector(L1,L2) : MyVector(W1,W2);
+                    Point VA1 = (cp<=1) ? L1 : W1;
+                    Point VA2 = (cp<=1) ? L2 : W2;
+
+                    if(v.getX1() == 0){
+                        int p_y = currentPoint.getY();
+                        if((p_y >= std::min(VA1.getY(), VA2.getY())) && p_y <= std::max(VA2.getY(), VA1.getY())){
+                            P.setX(VA1.getX());
+                            P.setY(p_y);
+                            distances.push_back(calculate_distance(currentPoint, P));
+                        }
+                        continue;
+                    }
+
+                    double steigung_v = v.getX2() / v.getX1();
+
+                    if (steigung_v == 0){
+                        int p_x = currentPoint.getX();
+                        if((p_x >= std::min(VA1.getX(), VA2.getX())) && p_x <= std::max(VA2.getX(), VA1.getX())) {
+                            P.setX(p_x);
+                            P.setY(VA1.getY());
+                            distances.push_back(calculate_distance(currentPoint, P));
+                        }
+                        continue;
+                    }
+
+                    double t_v = VA1.getY() - steigung_v * VA1.getX();
+
+                    double m_perp = -1 / steigung_v;
+                    
+
+                    double t_perp = currentPoint.getY() - m_perp * currentPoint.getX() ;
+
+                    double p_x = (t_perp - t_v) / (steigung_v - m_perp);
+
+                    if((p_x >= std::min(VA1.getX(), VA2.getX())) && p_x <= std::max(VA2.getX(), VA1.getX())) {
+                        double p_y = steigung_v * p_x + t_v;
+                        P.setX(p_x);
+                        P.setY(p_y);
+                        distances.push_back(calculate_distance(currentPoint, P));
+                    }
+
+                }
             }
-            break;
         }
-        break;
     }
 
     double min = distances[0];
@@ -151,44 +155,17 @@ void calculate_all_distances(std::vector<std::vector<std::array<int, 2>>> &seen,
         }
     }
 
-    std::cout << "Leinenlänge: " << min;
+    std::cout << '\n' << "Leinenlänge: " << min;
+    
 }
 
 int main(){
-    std::vector<std::vector<std::array<int, 2>>> seen;
-    std::vector<std::array<int, 4>> wege;
-    readTxtFile(seen, wege);
-    printSeen(seen);
-    std::cout << '\n';
-    std::cout << '\n';
+    std::vector<std::vector<Point>> seen;
+    std::vector<std::array<Point, 2>> wege;
 
+    readTxtFile(seen, wege);
     calculate_all_distances(seen, wege);
 
     return 0;
 }
 
-class Point{
-    private:
-        int x, y;
-    public:
-        Point(int x, int y) {
-            x = x;
-            y = y;
-        }
-
-        int getX(){
-            return x;
-        }
-        
-        int getY(){
-            return y;
-        }
-
-        void setX(int newX){
-            x = newX;
-        }
-
-        void setY(int newY){
-            y = newY;
-        }
-};

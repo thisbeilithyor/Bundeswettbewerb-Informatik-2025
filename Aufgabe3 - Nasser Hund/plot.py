@@ -102,7 +102,7 @@ def find_max_x_y_values(path_list, lake_list):
     
     return max_x, max_y
 
-with open('./A3_NasserHund/hund03.txt') as file:
+with open('./A3_NasserHund/hund01.txt') as file:
     lines = file.readlines()
 raw_paths, raw_lakes = load_file_into_lists(lines)
 path_list = transform_path_to_coordinates(raw_paths)
