@@ -90,7 +90,7 @@ void sToArr(std::vector<int> &arr, std::string myString){
     }
 }
 void readTxtFile(std::vector<std::vector<Point>> &seen, std::vector<std::array<Point, 2>> &wege) {
-    std::ifstream file("./A3_NasserHund/hund06.txt");
+    std::ifstream file("./A3_NasserHund/hund05.txt");
     std::string str;
 
 
