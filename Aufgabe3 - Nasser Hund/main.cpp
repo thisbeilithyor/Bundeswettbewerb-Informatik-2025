@@ -7,25 +7,6 @@
 #include <cmath>
 #include "MyVector.h"
 
-void printSeen(std::vector<std::vector<Point>> &seen){
-    for (int i=0; i<seen.size(); i++){
-        for (Point p : seen[i]){
-            std::cout << p.getX() << ' ' << p.getY();
-            std::cout << '\n';
-        }
-        std::cout << '\n';
-    }
-}
-
-void printWege(std::vector<std::array<Point, 2>> &wege){
-    for (int j=0; j<wege.size(); j++){
-        for (Point p : wege[j]){
-            std::cout << p.getX() << ',' << p.getY() << ' ';
-        }
-        std::cout << '\n';
-    }
-}
-
 void sToArr(std::vector<int> &arr, std::string myString){
     std::istringstream iss(myString);
     int n;
@@ -34,8 +15,8 @@ void sToArr(std::vector<int> &arr, std::string myString){
     }
 }
 
-void readTxtFile(std::vector<std::vector<Point>> &seen, std::vector<std::array<Point, 2>> &wege) {
-    std::ifstream file("./A3_NasserHund/hund05.txt");
+void readTxtFile(std::vector<std::vector<Point>> &seen, std::vector<std::array<Point, 2>> &wege, std::string filepath) {
+    std::ifstream file(filepath);
     std::string str;
 
 
@@ -154,16 +135,17 @@ void calculate_all_distances(std::vector<std::vector<Point>> &seen, std::vector<
             min = d;
         }
     }
-
+    //Rundung
     std::cout << '\n' << "Leinenlänge: " << min;
-    
 }
 
-int main(){
+int main(int argc, char* argv[]){
+    std::string filepath = argv[1];
+
     std::vector<std::vector<Point>> seen;
     std::vector<std::array<Point, 2>> wege;
 
-    readTxtFile(seen, wege);
+    readTxtFile(seen, wege, filepath);
     calculate_all_distances(seen, wege);
 
     return 0;
