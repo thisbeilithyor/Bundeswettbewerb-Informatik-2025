@@ -53,6 +53,7 @@ void readTxtFile(std::vector<std::vector<Point>> &seen, std::vector<std::array<P
 
 
 double calculate_distance(Point PointA, Point PointB){
+    //Berechnung des Abstandes zweiter beliebiger Instanzen der Klasse Point
     double delta_x = (PointA.getX() - PointB.getX());
     double delta_y = (PointA.getY() - PointB.getY());
     return sqrt((delta_x*delta_x) + (delta_y*delta_y));
@@ -60,10 +61,15 @@ double calculate_distance(Point PointA, Point PointB){
 
 void calculate_all_distances(std::vector<std::vector<Point>> &seen, std::vector<std::array<Point, 2>> &wege) {
     std::vector<double> distances;
+
+    //Alle Wege durchlaufen
     for (int i=0; i<wege.size(); i++){
         Point W1 = wege[i][0], W2 = wege[i][1], L1(0, 0), L2(0, 0);
 
+        //Alle Seen durchlaufen
         for (int s=0; s<seen.size(); s++){
+
+            //Alle Koordinaten eines Sees durchlaufen
             for (int cs=0; cs<seen[s].size(); cs++){
                 L1.setX(seen[s][cs].getX());
                 L1.setY(seen[s][cs].getY());
@@ -79,6 +85,7 @@ void calculate_all_distances(std::vector<std::vector<Point>> &seen, std::vector<
 
                 std::vector<Point> points = {W1, W2, L1, L2};
 
+                // Die vier points durchlaufen
                 for (int cp=0; cp<points.size(); cp++){
                     Point currentPoint = points[cp];
 
@@ -86,9 +93,10 @@ void calculate_all_distances(std::vector<std::vector<Point>> &seen, std::vector<
                     Point VA1 = (cp<=1) ? L1 : W1;
                     Point VA2 = (cp<=1) ? L2 : W2;
 
+                    // Sonderfall: Steigung nicht definiert
                     if(v.getX1() == 0){
                         int p_y = currentPoint.getY();
-                        if((p_y >= std::min(VA1.getY(), VA2.getY())) && p_y <= std::max(VA2.getY(), VA1.getY())){
+                        if((p_y >= std::min(VA1.getY(), VA2.getY())) && p_y <= std::max(VA2.getY(), VA1.getY())){ //innerhalb der gültigen y-Werte?
                             P.setX(VA1.getX());
                             P.setY(p_y);
                             distances.push_back(calculate_distance(currentPoint, P));
@@ -98,9 +106,10 @@ void calculate_all_distances(std::vector<std::vector<Point>> &seen, std::vector<
 
                     double steigung_v = v.getX2() / v.getX1();
 
+                    // Sonderfall: Steigung == 0
                     if (steigung_v == 0){
                         int p_x = currentPoint.getX();
-                        if((p_x >= std::min(VA1.getX(), VA2.getX())) && p_x <= std::max(VA2.getX(), VA1.getX())) {
+                        if((p_x >= std::min(VA1.getX(), VA2.getX())) && p_x <= std::max(VA2.getX(), VA1.getX())) { //innerhalb der gültigen x-Werte?
                             P.setX(p_x);
                             P.setY(VA1.getY());
                             distances.push_back(calculate_distance(currentPoint, P));
@@ -112,7 +121,6 @@ void calculate_all_distances(std::vector<std::vector<Point>> &seen, std::vector<
 
                     double m_perp = -1 / steigung_v;
                     
-
                     double t_perp = currentPoint.getY() - m_perp * currentPoint.getX() ;
 
                     double p_x = (t_perp - t_v) / (steigung_v - m_perp);
@@ -129,13 +137,14 @@ void calculate_all_distances(std::vector<std::vector<Point>> &seen, std::vector<
         }
     }
 
+    //Minimum finden
     double min = distances[0];
     for(double d : distances) {
         if (d < min){
             min = d;
         }
     }
-    //Rundung
+    
     std::cout << '\n' << "Leinenlänge: " << min;
 }
 
