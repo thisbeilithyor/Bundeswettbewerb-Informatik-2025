@@ -32,14 +32,12 @@ def load_choreo_from_txtfile(filepath):
     return TOTAL_BARS_LENGTH, NUMBER_OF_DANCES, DANCES
 
 def calculate_maxMultipliers(DANCES):
-    
     for dance in DANCES:
         length = dance.length
         maxMultiplier = int(TOTAL_BARS_LENGTH / length)
         dance.set_maxMultiplier(maxMultiplier)
 
 def get_valid_combinations(DANCES):
-
     ranges = [range(dance.maxMultiplier + 1) for dance in DANCES]
     valid_combinations = []
 
@@ -48,7 +46,6 @@ def get_valid_combinations(DANCES):
         if total == TOTAL_BARS_LENGTH:
             valid_combinations.append(multipliers)
     
-    print(valid_combinations)
     return valid_combinations
 
 def indices_to_dancenames(indices):
