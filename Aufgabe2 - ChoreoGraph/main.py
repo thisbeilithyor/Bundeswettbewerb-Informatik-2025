@@ -48,6 +48,7 @@ def get_valid_combinations(DANCES):
         if total == TOTAL_BARS_LENGTH:
             valid_combinations.append(multipliers)
     
+    print(valid_combinations)
     return valid_combinations
 
 def indices_to_dancenames(indices):
