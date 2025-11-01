@@ -1,0 +1,5 @@
+(1) Möglichst viele unterschiedliche Figuren werden eingebaut: Aida -> Fan -> Fan -> Hover -> Fan -> Hockey_Stick -> Fan -> Fan -> Fan -> Fan -> Appel -> Bounce 
+(2) Möglichst viele Figuren werden eingebaut: Aida -> Fan -> Fan -> Hover -> Fan -> Hockey_Stick -> Fan -> Fan -> Fan -> Fan -> Appel -> Bounce 
+(3) Möglichst wenige Figuren werden eingebaut: Aida -> Fan -> Fan -> Hover -> Fan -> Hockey_Stick -> Fan -> Fan -> Fan -> Fan -> Appel -> Bounce 
+(4) Die von allen Tanzenden insgesamt zurückgelegte Strecke soll möglichst groß sein: Aida -> Fan -> Fan -> Hover -> Fan -> Hockey_Stick -> Fan -> Fan -> Fan -> Fan -> Appel -> Bounce 
+(5) Die von allen Tanzenden insgesamt zurückgelegte Strecke soll möglichst klein sein: Aida -> Fan -> Fan -> Hover -> Fan -> Hockey_Stick -> Fan -> Fan -> Fan -> Fan -> Appel -> Bounce 
