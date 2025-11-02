@@ -131,7 +131,7 @@ def print_solutions(legit_action_cascades, DANCES):
     if len(legit_action_cascades) == 0:
         print("Es gibt keine mögliche Choreographie")
     elif len(legit_action_cascades) == 1:
-        print("Es gibt eine einzige Lösung: ", legit_action_cascades[0])
+        print("Es gibt eine einzige Lösung: ", indices_to_dancenames(legit_action_cascades[0]))
     else:
         SOLUTION_1, SOLUTION_2, SOLUTION_3, SOLUTION_4, SOLUTION_5 = calculate_five_best_solutions(legit_action_cascades, DANCES)
         
@@ -140,8 +140,6 @@ def print_solutions(legit_action_cascades, DANCES):
         print("(3) Möglichst wenige Figuren werden eingebaut:", indices_to_dancenames(SOLUTION_3))
         print("(4) Die von allen Tanzenden insgesamt zurückgelegte Strecke soll möglichst groß sein:", indices_to_dancenames(SOLUTION_4))
         print("(5) Die von allen Tanzenden insgesamt zurückgelegte Strecke soll möglichst klein sein:", indices_to_dancenames(SOLUTION_5))
-        
-        # => Was wenn alle Ergebnisse die gleichen Eigenschaften besitzen ? -> E-Mail; zählt das als eine Lösung ?
 
 filepath = sys.argv[1]
 TOTAL_BARS_LENGTH, NUMBER_OF_DANCES, DANCES = load_choreo_from_txtfile(filepath=filepath)
