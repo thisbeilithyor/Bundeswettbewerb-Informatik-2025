@@ -111,7 +111,7 @@ def create_image2(root):
     # Wurzel zeichnen
     draw_node(root, 0, 0, width, 1)
     
-    def draw_node2(node, x_start, y_start, total_width, level):
+    def draw_node_rotation(node, x_start, y_start, total_width, level):
         y_end = y_start - rect_height
         
         if len(node.children) == 0 and y_end > (height/2):
@@ -127,12 +127,13 @@ def create_image2(root):
         if len(node.children) > 1:
             num_children = len(node.children)
             child_width = total_width / num_children
-            for i, child in enumerate(node.children):
+            children_reverse = node.children[::-1]
+            for i, child in enumerate(children_reverse):
                 new_x = x_start + i * child_width
                 new_y = y_end
-                draw_node2(child, new_x, new_y, child_width, level+1)
+                draw_node_rotation(child, new_x, new_y, child_width, level+1)
 
-    draw_node2(root, 0, height, width, 1)
+    draw_node_rotation(root, 0, height, width, 1)
 
     # Bild speichern
     output_filename = "baum_visualisierung.png"
