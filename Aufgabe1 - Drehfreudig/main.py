@@ -138,7 +138,7 @@ def create_image2(root):
     # Bild speichern
     output_filename = "baum_visualisierung.png"
     cv2.imwrite(output_filename, img)
-    print(f"🖼️ Baum-Bild gespeichert unter: {output_filename}")
+    print(f"Zusätzliche Info: Baum-Bild gespeichert unter: {output_filename}")
 
 def drehfreudig_test(connectors, reverse_connectors, filename, root):
     if connectors == reverse_connectors:
