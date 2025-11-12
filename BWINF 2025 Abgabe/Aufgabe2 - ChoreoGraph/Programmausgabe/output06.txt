@@ -1,0 +1,5 @@
+(1) Möglichst viele unterschiedliche Figuren werden eingebaut: Cycle_4 -> Pairs -> Pairs -> Cycle_Back -> Cycle_Back -> Cycle_Back -> Cycle_Back -> Reverse -> Reverse 
+(2) Möglichst viele Figuren werden eingebaut: Cycle_Back -> Cycle_Back -> Cycle_Back -> Cycle_Back -> Cycle_Back -> Cycle_Back -> Cycle_Back -> Cycle_Back -> Cycle_Back -> Cycle_Back -> Cycle_Back -> Cycle_Back -> Cycle_Back -> Cycle_Back -> Cycle_Back -> Cycle_Back 
+(3) Möglichst wenige Figuren werden eingebaut: Reverse -> Reverse -> Reverse -> Reverse 
+(4) Die von allen Tanzenden insgesamt zurückgelegte Strecke soll möglichst groß sein: Cycle_4 -> Cycle_4 -> Cycle_4 -> Cycle_4 -> Cycle_4 -> Cycle_4 -> Cycle_4 -> Cycle_4 
+(5) Die von allen Tanzenden insgesamt zurückgelegte Strecke soll möglichst klein sein: Pairs -> Pairs -> Pairs -> Pairs -> Pairs -> Pairs -> Pairs -> Pairs -> Pairs -> Pairs -> Pairs -> Pairs -> Pairs -> Pairs -> Pairs -> Pairs 

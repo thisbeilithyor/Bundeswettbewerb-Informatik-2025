@@ -1,0 +1,5 @@
+(1) Möglichst viele unterschiedliche Figuren werden eingebaut: Cast_Four -> Cast_Four -> Cast_Four -> Cast_Four -> Cast_Four -> Cast_Up -> Cast_Four -> Cast_Up -> Cast_Four -> Cast_Up -> Cast_Four -> Cast_Up 
+(2) Möglichst viele Figuren werden eingebaut: Cast_Four -> Cast_Four -> Cast_Four -> Cast_Four -> Cast_Four -> Cast_Four -> Cast_Four -> Cast_Four -> Cast_Four -> Cast_Four -> Cast_Four -> Cast_Four -> Cast_Four -> Cast_Four -> Cast_Four -> Cast_Four 
+(3) Möglichst wenige Figuren werden eingebaut: Cast_Four -> Cast_Four -> Cast_Four -> Cast_Four -> Cast_Four -> Cast_Up -> Cast_Four -> Cast_Up -> Cast_Four -> Cast_Up -> Cast_Four -> Cast_Up 
+(4) Die von allen Tanzenden insgesamt zurückgelegte Strecke soll möglichst groß sein: Cast_Four -> Cast_Four -> Cast_Four -> Cast_Four -> Cast_Four -> Cast_Four -> Cast_Four -> Cast_Four -> Cast_Four -> Cast_Four -> Cast_Four -> Cast_Four -> Cast_Four -> Cast_Four -> Cast_Four -> Cast_Four 
+(5) Die von allen Tanzenden insgesamt zurückgelegte Strecke soll möglichst klein sein: Cast_Four -> Cast_Four -> Cast_Four -> Cast_Four -> Cast_Four -> Cast_Up -> Cast_Four -> Cast_Up -> Cast_Four -> Cast_Up -> Cast_Four -> Cast_Up 

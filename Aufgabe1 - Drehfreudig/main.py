@@ -40,7 +40,7 @@ if __name__ == "__main__":
         brackets= file.read()
 
     root = Node()
-    brackets = brackets[1:(len(brackets)-1)] #remove root node
+    brackets = brackets[1:(len(brackets)-1)] #root node entfernen
 
     load_brackets_into_tree(brackets)
 
