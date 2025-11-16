@@ -24,10 +24,39 @@ def calculate_connectors_width(currentNode):
             product = 1
             for item in siblings_history:
                 product *= item
-            connectors.append(INITIAL_WIDTH/product)
+            connector_widths.append(INITIAL_WIDTH/product)
 
-def drehfreudig_test(connectors, reverse_connectors, filename, root):
-    if connectors == reverse_connectors:
+def get_connector_nodes(currentNode, connector_nodes):
+    for node in currentNode.children:
+        if len(node.children) != 0:
+            get_connector_nodes(node, connector_nodes)
+        else:
+            connector_nodes.append(node)
+
+def calculate_connectors_height(connector_nodes):
+    heights = []
+
+    max_depth = 0
+    #find maximum depth
+    for node in connector_nodes:
+        sh = getSiblingsHistory(node)
+        if len(sh) > max_depth:
+            max_depth = len(sh)
+
+    #calculate height
+    for node in connector_nodes:
+        sh = getSiblingsHistory(node)
+        if len(sh) < max_depth:
+            diff = max_depth - len(sh)
+            node_height = NORMAL_HEIGHT * (1+diff)
+            heights.append(node_height)
+        else:
+            heights.append(NORMAL_HEIGHT)
+    
+    return heights
+
+def drehfreudig_test(connector_widths, reverse_connector_widths, connector_heights, reverse_connector_heights, filename, root):
+    if (connector_widths == reverse_connector_widths) and (connector_heights == reverse_connector_heights):
         print("✅✅✅ --- " + str(filename)+" --- Der Baum ist drehfreudig :)")
         create_image(root, filename)
     else:
@@ -45,11 +74,17 @@ if __name__ == "__main__":
     load_brackets_into_tree(brackets)
 
     INITIAL_WIDTH = 100
+    NORMAL_HEIGHT = 10
 
-    connectors = []
-
+    #width
+    connector_widths = []
     calculate_connectors_width(root)
+    reverse_connector_widths = connector_widths[::-1]
 
-    reverse_connectors = connectors[::-1]
+    #height
+    connector_nodes = []
+    get_connector_nodes(root, connector_nodes)
+    connector_heights = calculate_connectors_height(connector_nodes)
+    reverse_connector_heights = connector_heights[::-1]
 
-    drehfreudig_test(connectors, reverse_connectors, filename, root)
+    drehfreudig_test(connector_widths, reverse_connector_widths, connector_heights, reverse_connector_heights, filename, root)
