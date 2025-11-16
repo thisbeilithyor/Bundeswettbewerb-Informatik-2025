@@ -31,13 +31,18 @@ def create_image(root, filename):
     max_depth = 0
     max_depth = get_max_depth(root)
 
-    rect_height = int((height/2) / (max_depth-0.5))
+    rect_height = int((height/2) / (max_depth-0.5)) #-0.5, da die mittlere Row sich "überlappt", bzw. gleich ist
 
     def draw_node(node, x_start, y_start, total_width, level, parent_circle):
         y_end = y_start + rect_height
         
         if len(node.children) == 0 and y_end < (height/2):
             y_end = height/2
+            difference = y_end - y_start
+            print(y_end)
+            print(y_start)
+            y_end = 2*difference + y_start #damit rect ganz gezeichnet wird
+            print(y_end)
 
         #Rechteck zeichnen (gefüllt + Rahmen)
         cv2.rectangle(img, (int(x_start), int(y_start)),
@@ -46,10 +51,13 @@ def create_image(root, filename):
         cv2.rectangle(img, (int(x_start), int(y_start)),
                       (int(x_start + total_width), int(y_end)),
                       border_color, thickness=1)
+        
+        #Punkt zeichnen
         circleX = int(x_start + (total_width/2))-2
         circleY = y_start+10
         cv2.circle(img, center=(circleX, circleY), radius=5, color=ball_color, thickness=-1)
 
+        #Verbindungslinie zum Elternknoten zeichnen
         if parent_circle: cv2.line(img, (circleX, circleY), parent_circle, (255, 0, 0), 2)
 
         #Falls Kindknoten vorhanden → Breite aufteilen
@@ -64,26 +72,29 @@ def create_image(root, filename):
     #Wurzel zeichnen
     draw_node(root, 0, 0, width, 1, None)
     
-    def draw_node_rotation(node, x_start, y_start, total_width, level, parent_circle):
+    def draw_node_rotation(node, x_start, y_start, total_width, level, parent_circle, draw):
         y_end = y_start - rect_height
         
         if len(node.children) == 0 and y_end > (height/2):
             y_end = height/2
         
-        cv2.rectangle(img, (int(x_start), int(y_start)),
-                      (int(x_start + total_width), int(y_end)),
-                      rect_color, thickness=-1)
-        cv2.rectangle(img, (int(x_start), int(y_start)),
-                      (int(x_start + total_width), int(y_end)),
-                      border_color, thickness=1)
-        
+        if(draw):
+            cv2.rectangle(img, (int(x_start), int(y_start)),
+                        (int(x_start + total_width), int(y_end)),
+                        rect_color, thickness=-1)
+            cv2.rectangle(img, (int(x_start), int(y_start)),
+                        (int(x_start + total_width), int(y_end)),
+                        border_color, thickness=1)
+            
         circleX = int(x_start + (total_width/2))-2
         circleY = y_start-10       
         cv2.circle(img, center=(circleX, circleY), radius=5, color=ball_color, thickness=-1)
-
+        
+        #Verbindungslinie zum Elternknoten zeichnen
         if parent_circle: cv2.line(img, (circleX, circleY), parent_circle, (255, 0, 0), 2)
         
-        if len(node.children) > 1:
+        #Falls Kindknoten vorhanden → Breite aufteilen
+        if len(node.children) > 0:
             num_children = len(node.children)
             child_width = total_width / num_children
             children_reverse = node.children[::-1]
@@ -93,15 +104,17 @@ def create_image(root, filename):
             for i, child in enumerate(children_reverse):
                 new_x = x_start + i * child_width
                 new_y = y_end
-                if len(child.children) != 0:
-                    draw_node_rotation(child, new_x, new_y, child_width, level+1, (circleX, circleY))
-                else:
-                    circleX = int(new_x + (child_width/2))-2
-                    circleY = new_y-10
-                    cv2.circle(img, center=(circleX, circleY), radius=5, color=ball_color, thickness=-1)
-                    cv2.line(img, (circleX, circleY), parent_circle, (255, 0, 0), 2)
+                draw = True
 
-    draw_node_rotation(root, 0, height -1, width, 1, None)
+                #Falls der Knoten ein Blatt ist, wurde dieser bereits von draw_node gezeichnet
+                #Die Einzeichnung der Linie und des Circles ist trotzdem notwendig
+                if len(child.children) == 0:
+                    draw = False
+
+                draw_node_rotation(child, new_x, new_y, child_width, level+1, (circleX, circleY), draw)
+
+
+    draw_node_rotation(root, 0, height -1, width, 1, None, True)
 
     #Bild speichern
     output_filename = "image"+filename[-6:-4]+".png"
