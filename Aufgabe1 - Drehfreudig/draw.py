@@ -39,10 +39,7 @@ def create_image(root, filename):
         if len(node.children) == 0 and y_end < (height/2):
             y_end = height/2
             difference = y_end - y_start
-            print(y_end)
-            print(y_start)
             y_end = 2*difference + y_start #damit rect ganz gezeichnet wird
-            print(y_end)
 
         #Rechteck zeichnen (gefüllt + Rahmen)
         cv2.rectangle(img, (int(x_start), int(y_start)),
