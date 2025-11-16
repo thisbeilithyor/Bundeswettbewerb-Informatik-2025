@@ -21,6 +21,7 @@ def create_image(root, filename):
     width, height = 1200, 800
     rect_color = (0, 200, 100)
     border_color = (0, 0, 0)
+    ball_color = (0, 0, 255)
 
     #weißes Bild
     img = np.ones((height, width, 3), dtype=np.uint8) * 255
@@ -32,7 +33,7 @@ def create_image(root, filename):
 
     rect_height = int((height/2) / (max_depth-0.5))
 
-    def draw_node(node, x_start, y_start, total_width, level):
+    def draw_node(node, x_start, y_start, total_width, level, parent_circle):
         y_end = y_start + rect_height
         
         if len(node.children) == 0 and y_end < (height/2):
@@ -45,6 +46,11 @@ def create_image(root, filename):
         cv2.rectangle(img, (int(x_start), int(y_start)),
                       (int(x_start + total_width), int(y_end)),
                       border_color, thickness=1)
+        circleX = int(x_start + (total_width/2))-2
+        circleY = y_start+10
+        cv2.circle(img, center=(circleX, circleY), radius=5, color=ball_color, thickness=-1)
+
+        if parent_circle: cv2.line(img, (circleX, circleY), parent_circle, (255, 0, 0), 2)
 
         #Falls Kindknoten vorhanden → Breite aufteilen
         if len(node.children) > 0:
@@ -53,12 +59,12 @@ def create_image(root, filename):
             for i, child in enumerate(node.children):
                 new_x = x_start + i * child_width
                 new_y = y_end
-                draw_node(child, new_x, new_y, child_width, level + 1)
+                draw_node(child, new_x, new_y, child_width, level + 1, (circleX, circleY))
 
     #Wurzel zeichnen
-    draw_node(root, 0, 0, width, 1)
+    draw_node(root, 0, 0, width, 1, None)
     
-    def draw_node_rotation(node, x_start, y_start, total_width, level):
+    def draw_node_rotation(node, x_start, y_start, total_width, level, parent_circle):
         y_end = y_start - rect_height
         
         if len(node.children) == 0 and y_end > (height/2):
@@ -71,17 +77,31 @@ def create_image(root, filename):
                       (int(x_start + total_width), int(y_end)),
                       border_color, thickness=1)
         
+        circleX = int(x_start + (total_width/2))-2
+        circleY = y_start-10       
+        cv2.circle(img, center=(circleX, circleY), radius=5, color=ball_color, thickness=-1)
+
+        if parent_circle: cv2.line(img, (circleX, circleY), parent_circle, (255, 0, 0), 2)
+        
         if len(node.children) > 1:
             num_children = len(node.children)
             child_width = total_width / num_children
             children_reverse = node.children[::-1]
+        
+            parent_circle = (circleX, circleY)
+
             for i, child in enumerate(children_reverse):
                 new_x = x_start + i * child_width
                 new_y = y_end
                 if len(child.children) != 0:
-                    draw_node_rotation(child, new_x, new_y, child_width, level+1)
+                    draw_node_rotation(child, new_x, new_y, child_width, level+1, (circleX, circleY))
+                else:
+                    circleX = int(new_x + (child_width/2))-2
+                    circleY = new_y-10
+                    cv2.circle(img, center=(circleX, circleY), radius=5, color=ball_color, thickness=-1)
+                    cv2.line(img, (circleX, circleY), parent_circle, (255, 0, 0), 2)
 
-    draw_node_rotation(root, 0, height -1, width, 1)
+    draw_node_rotation(root, 0, height -1, width, 1, None)
 
     #Bild speichern
     output_filename = "image"+filename[-6:-4]+".png"
