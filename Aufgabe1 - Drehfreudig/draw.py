@@ -30,7 +30,7 @@ def create_image(root, filename):
     max_depth = 0
     max_depth = get_max_depth(root)
 
-    rect_height = int((height/2) / max_depth)
+    rect_height = int((height/2) / (max_depth-0.5))
 
     def draw_node(node, x_start, y_start, total_width, level):
         y_end = y_start + rect_height
@@ -44,7 +44,7 @@ def create_image(root, filename):
                       rect_color, thickness=-1)
         cv2.rectangle(img, (int(x_start), int(y_start)),
                       (int(x_start + total_width), int(y_end)),
-                      border_color, thickness=2)
+                      border_color, thickness=1)
 
         #Falls Kindknoten vorhanden → Breite aufteilen
         if len(node.children) > 0:
@@ -69,7 +69,7 @@ def create_image(root, filename):
                       rect_color, thickness=-1)
         cv2.rectangle(img, (int(x_start), int(y_start)),
                       (int(x_start + total_width), int(y_end)),
-                      border_color, thickness=2)
+                      border_color, thickness=1)
         
         if len(node.children) > 1:
             num_children = len(node.children)
@@ -78,9 +78,10 @@ def create_image(root, filename):
             for i, child in enumerate(children_reverse):
                 new_x = x_start + i * child_width
                 new_y = y_end
-                draw_node_rotation(child, new_x, new_y, child_width, level+1)
+                if len(child.children) != 0:
+                    draw_node_rotation(child, new_x, new_y, child_width, level+1)
 
-    draw_node_rotation(root, 0, height, width, 1)
+    draw_node_rotation(root, 0, height -1, width, 1)
 
     #Bild speichern
     output_filename = "image"+filename[-6:-4]+".png"
